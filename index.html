@@ -1,1 +1,289 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POCKET CEO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d16;color:#f1f3fa;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#9b85ff}
+.tag{color:#a9a4bd;font-size:12px}
+h1{font-size:28px;margin:28px 0 5px}
+.muted{color:#9299aa;font-size:13px}
+.card{
+ background:#131b2b;border:1px solid #28334a;
+ border-radius:15px;padding:18px;margin-top:16px;
+}
+.balance{font-size:32px;font-weight:bold;margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#192337;padding:14px;border-radius:12px}
+.stat strong{display:block;font-size:19px;margin-top:9px}
+button,select{
+ background:#8e78ff;color:white;border:0;
+ border-radius:10px;padding:13px 16px;
+ font-weight:bold;font-size:14px;cursor:pointer;
+}
+button:disabled{opacity:.4}
+.secondary{background:#26334a;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.company{border-bottom:1px solid #29344a;padding:13px 0}
+.company:last-child{border:0}
+.company strong{font-size:15px}
+.good{color:#58d9a0}
+.bad{color:#ff7979}
+input,select{width:100%;margin:8px 0}
+input{background:#202b40;color:white;border:1px solid #34415b;
+padding:13px;border-radius:9px}
+#log p{font-size:13px;color:#b5bdd0;border-bottom:1px solid #29344a;padding-bottom:9px}
+footer{text-align:center;color:#68748c;font-size:11px;margin:30px 0}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">POCKET<span>CEO</span></div>
+ <div class="tag">BUSINESS SIMULATOR<br>VERSION 0.1</div>
+</header>
+
+<h1>Welcome, CEO.</h1>
+<div class="muted">Your journey starts with one decision.</div>
+
+<div class="card">
+ <div class="muted">AVAILABLE CAPITAL</div>
+ <div class="balance" id="cash">₹10,00,000</div>
+ <div class="muted">Your starting business capital</div>
+</div>
+
+<div class="stats">
+ <div class="stat">
+  <div class="muted">DAY</div>
+  <strong id="day">01</strong>
+ </div>
+ <div class="stat">
+  <div class="muted">COMPANIES</div>
+  <strong id="count">0</strong>
+ </div>
+ <div class="stat">
+  <div class="muted">DAILY REVENUE</div>
+  <strong id="revenue">₹0</strong>
+ </div>
+ <div class="stat">
+  <div class="muted">REPUTATION</div>
+  <strong id="rep">50/100</strong>
+ </div>
+</div>
+
+<div class="card">
+ <h3>YOUR EMPIRE</h3>
+ <div class="muted">Build something from nothing.</div>
+ <div id="companies">
+  <p class="muted">No businesses yet. Your first move awaits.</p>
+ </div>
+ <button onclick="openBusiness()" style="width:100%;margin-top:12px">
+ + START A BUSINESS
+ </button>
+</div>
+
+<div class="card">
+ <h3>MARKET OVERVIEW</h3>
+ <div class="muted">Choose your playing market.</div>
+ <select id="market">
+  <option value="India">India</option>
+  <option value="Global">Global</option>
+ </select>
+ <p class="muted" id="marketText">Indian market selected.</p>
+</div>
+
+<div class="card">
+ <h3>CEO CONTROL ROOM</h3>
+ <div class="muted">One turn represents one business day.</div>
+ <div class="actions">
+  <button onclick="nextDay()">ADVANCE DAY →</button>
+  <button class="secondary" onclick="showReport()">FINANCIAL REPORT</button>
+ </div>
+</div>
+
+<div class="card">
+ <h3>MARKET NEWS & EVENTS</h3>
+ <div id="log">
+  <p>Day 01 — Welcome to the business world.</p>
+ </div>
+</div>
+
+<div id="businessForm" class="card" style="display:none">
+ <h3>CREATE YOUR COMPANY</h3>
+ <div class="muted">Choose your first industry.</div>
+ <input id="companyName" placeholder="Company name">
+ <select id="industry">
+  <option value="Technology">Technology — ₹2,00,000</option>
+  <option value="Food">Food & Beverage — ₹1,00,000</option>
+  <option value="Fashion">Fashion — ₹1,50,000</option>
+  <option value="Retail">Retail — ₹2,50,000</option>
+  <option value="Media">Media — ₹75,000</option>
+ </select>
+ <button onclick="createBusiness()">LAUNCH COMPANY</button>
+ <button class="secondary" onclick="closeBusiness()">CANCEL</button>
+</div>
+
+<footer>
+POCKET CEO © 2026 · BUILT FOR FUTURE FOUNDERS
+</footer>
+
+<script>
+let cash=1000000;
+let day=1;
+let reputation=50;
+let companies=[];
+let totalRevenue=0;
+
+const costs={
+ Technology:200000,
+ Food:100000,
+ Fashion:150000,
+ Retail:250000,
+ Media:75000
+};
+
+const income={
+ Technology:18000,
+ Food:9000,
+ Fashion:12000,
+ Retail:20000,
+ Media:6500
+};
+
+function money(n){
+ return "₹"+Math.floor(n).toLocaleString("en-IN");
+}
+
+function update(){
+ document.getElementById("cash").innerText=money(cash);
+ document.getElementById("day").innerText=String(day).padStart(2,"0");
+ document.getElementById("count").innerText=companies.length;
+ document.getElementById("revenue").innerText=money(totalRevenue);
+ document.getElementById("rep").innerText=reputation+"/100";
+
+ let area=document.getElementById("companies");
+ if(companies.length===0){
+  area.innerHTML='<p class="muted">No businesses yet. Your first move awaits.</p>';
+ }else{
+  area.innerHTML=companies.map(c=>
+   '<div class="company"><strong>'+c.name+
+   '</strong><div class="muted">'+c.industry+
+   ' · Daily income: '+money(c.income)+'</div></div>'
+  ).join("");
+ }
+}
+
+function openBusiness(){
+ document.getElementById("businessForm").style.display="block";
+ document.getElementById("businessForm").scrollIntoView({behavior:"smooth"});
+}
+
+function closeBusiness(){
+ document.getElementById("businessForm").style.display="none";
+}
+
+function createBusiness(){
+ let name=document.getElementById("companyName").value.trim();
+ let industry=document.getElementById("industry").value;
+ let cost=costs[industry];
+
+ if(!name){
+  alert("Enter a company name first!");
+  return;
+ }
+ if(cash<cost){
+  alert("Not enough capital!");
+  return;
+ }
+
+ cash-=cost;
+ companies.push({
+  name:name,
+  industry:industry,
+  income:income[industry]
+ });
+
+ reputation=Math.min(100,reputation+3);
+ addLog("You launched "+name+" in "+industry+"!");
+ document.getElementById("companyName").value="";
+ closeBusiness();
+ update();
+}
+
+function nextDay(){
+ if(day>=365){
+  alert("Year 1 completed!");
+  return;
+ }
+
+ day++;
+ let earned=0;
+ let expenses=0;
+
+ companies.forEach(c=>{
+  let revenue=Math.floor(c.income*(0.8+Math.random()*0.4));
+  let expense=Math.floor(revenue*0.4);
+  earned+=revenue;
+  expenses+=expense;
+ });
+
+ let profit=earned-expenses;
+ cash+=profit;
+ totalRevenue+=earned;
+
+ let event=Math.random();
+
+ if(event<0.15){
+  let loss=Math.min(cash,5000+Math.floor(Math.random()*15000));
+  cash-=loss;
+  reputation=Math.max(0,reputation-2);
+  addLog("Market slowdown! Unexpected losses: "+money(loss));
+ }else if(event>0.85){
+  reputation=Math.min(100,reputation+2);
+  addLog("Positive market sentiment! Your reputation improved.");
+ }else{
+  addLog("Day "+day+": Operations completed. Net profit: "+money(profit));
+ }
+
+ update();
+}
+
+function showReport(){
+ let invested=companies.reduce((sum,c)=>sum+costs[c.industry],0);
+ alert(
+  "FINANCIAL REPORT\n\n"+
+  "Day: "+day+
+  "\nCash: "+money(cash)+
+  "\nTotal revenue: "+money(totalRevenue)+
+  "\nCompanies: "+companies.length+
+  "\nInitial business costs: "+money(invested)+
+  "\nReputation: "+reputation+"/100"
+ );
+}
+
+function addLog(message){
+ let log=document.getElementById("log");
+ let p=document.createElement("p");
+ p.innerText="Day "+day+" — "+message;
+ log.prepend(p);
+}
+
+document.getElementById("market").addEventListener("change",function(){
+ document.getElementById("marketText").innerText=
+ this.value+" market selected. Simulation currency: INR.";
+});
+
+update();
+</script>
+</body>
+</html>
+
