@@ -1,289 +1,298 @@
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>POCKET CEO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket CEO</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090d16;color:#f1f3fa;
- font-family:Arial,sans-serif;padding:20px;
-}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{color:#9b85ff}
-.tag{color:#a9a4bd;font-size:12px}
-h1{font-size:28px;margin:28px 0 5px}
-.muted{color:#9299aa;font-size:13px}
-.card{
- background:#131b2b;border:1px solid #28334a;
- border-radius:15px;padding:18px;margin-top:16px;
-}
-.balance{font-size:32px;font-weight:bold;margin:12px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#192337;padding:14px;border-radius:12px}
-.stat strong{display:block;font-size:19px;margin-top:9px}
-button,select{
- background:#8e78ff;color:white;border:0;
- border-radius:10px;padding:13px 16px;
- font-weight:bold;font-size:14px;cursor:pointer;
-}
-button:disabled{opacity:.4}
-.secondary{background:#26334a;color:white}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.company{border-bottom:1px solid #29344a;padding:13px 0}
+@property --c1{syntax:'<color>';inherits:true;initial-value:#8b6cff}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#2b1b72}
+@property --c3{syntax:'<color>';inherits:true;initial-value:#0a0720}
+:root{--c1:#8b6cff;--c2:#2b1b72;--c3:#0a0720;--k1:#fff0b8;--k2:#e8b64a;--k3:#7d4f0e;
+--tx:#f4f5fb;--mu:rgba(244,245,251,.62);--gl:rgba(255,255,255,.07);--bd:rgba(255,255,255,.13);
+transition:--c1 .9s,--c2 .9s,--c3 .9s;color-scheme:dark;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:14px;color:var(--tx);font-family:Montserrat,Arial,sans-serif;background:var(--c3);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 85% 0%,var(--c1),transparent 65%),radial-gradient(80% 60% at 0% 100%,var(--c2),transparent 70%),linear-gradient(160deg,var(--c2),var(--c3))}
+.wrap{max-width:1000px;margin:0 auto}
+.glass{background:var(--gl);border:1px solid var(--bd);border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px -25px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18)}
+.hero{padding:16px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(0,0,0,.28))}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-weight:800;letter-spacing:2px;font-size:13px;white-space:nowrap}.logo b{color:var(--k2)}
+.pillnav{display:flex;gap:2px;background:rgba(0,0,0,.3);border-radius:99px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.pillnav button{background:none;color:#fff;padding:8px 12px;font-size:11px;border-radius:99px;white-space:nowrap;box-shadow:none}
+.pillnav button.on{background:#fff;color:#111}
+.grid{display:grid;gap:8px;margin-top:20px}
+@media(min-width:780px){.grid{grid-template-columns:1.05fr 1.2fr .85fr;align-items:center;min-height:430px}}
+.arrows{display:flex;gap:8px;margin-bottom:14px}
+.arrows button{width:30px;height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);font-size:15px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0 0 12px;font-weight:600;letter-spacing:-1px}
+.copy p{font-size:12px;line-height:1.7;color:var(--mu);max-width:300px;margin:0 0 16px}
+.stage{height:290px;display:grid;place-items:center;position:relative;perspective:900px;touch-action:pan-y}
+.tilt{transform-style:preserve-3d;transition:transform .2s ease-out}
+#visual{width:230px;will-change:transform,filter}
+#visual svg{display:block;width:100%;overflow:visible;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.sh{position:absolute;bottom:14px;width:160px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(12px);animation:sh 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(1.6deg)}}
+@keyframes sh{50%{transform:scale(.78);opacity:.55}}
+.price{text-align:left}
+@media(min-width:780px){.price{text-align:right}}
+.price small{display:block;font-size:10px;letter-spacing:1.5px;color:var(--mu)}
+.big{font-size:clamp(30px,7vw,38px);font-weight:600;margin:4px 0}
+.old{font-size:16px;color:var(--mu);text-decoration:line-through;margin-bottom:14px}
+.pills{display:flex;gap:8px;margin:8px 0 16px}
+@media(min-width:780px){.pills{justify-content:flex-end}}
+.pill{width:auto;padding:10px 16px;border-radius:99px;font-size:12px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.pill.on{background:#fff;color:#111}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font-family:inherit;font-weight:600;font-size:13px;border:0;border-radius:99px;padding:13px 20px;cursor:pointer;color:#111;background:#fff;transition:transform .15s,box-shadow .25s,filter .25s;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+button:hover{filter:brightness(1.06);box-shadow:0 12px 30px -8px var(--c1)}
+button:active{transform:scale(.95)}
+button.ghost{background:rgba(255,255,255,.14);color:#fff}
+.tagline{text-align:center;font-size:12px;margin-top:14px;color:var(--mu)}
+.next{position:absolute;right:16px;bottom:16px;width:56px;height:56px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.4);animation:fl 5s ease-in-out infinite}
+.chip{position:absolute;top:0;left:0;font-size:10px;letter-spacing:2px;font-weight:800;padding:7px 12px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--bd)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(min-width:780px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:16px;border-radius:20px}
+.muted{color:var(--mu);font-size:11px;letter-spacing:1px}
+.stat strong{display:block;font-size:20px;margin-top:8px;font-weight:600}
+.card{padding:20px;margin-top:14px}
+h3{margin:0 0 4px;font-size:14px;letter-spacing:2px}
+.company{border-bottom:1px solid var(--bd);padding:13px 0;font-size:14px}
 .company:last-child{border:0}
-.company strong{font-size:15px}
-.good{color:#58d9a0}
-.bad{color:#ff7979}
-input,select{width:100%;margin:8px 0}
-input{background:#202b40;color:white;border:1px solid #34415b;
-padding:13px;border-radius:9px}
-#log p{font-size:13px;color:#b5bdd0;border-bottom:1px solid #29344a;padding-bottom:9px}
-footer{text-align:center;color:#68748c;font-size:11px;margin:30px 0}
+input{width:100%;margin:10px 0;background:rgba(0,0,0,.3);color:#fff;border:1px solid var(--bd);padding:14px;border-radius:14px;font-family:inherit;font-size:14px}
+.ind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}
+.ind button{background:rgba(255,255,255,.1);color:#fff;border-radius:16px;font-size:12px;padding:12px;box-shadow:none;text-align:left}
+.ind button.on{background:#fff;color:#111}
+#log p{font-size:13px;color:var(--mu);border-bottom:1px solid var(--bd);padding:0 0 10px;margin:10px 0;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.good{color:#58e0a6}.bad{color:#ff7b8a}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:#fff;color:#111;padding:12px 20px;border-radius:99px;font-size:13px;font-weight:600;transition:.4s;z-index:20;max-width:90vw;text-align:center;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#modal{position:fixed;inset:0;z-index:15;display:none;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:20px}
+#modal.on{display:grid}
+#modal .glass{background:#141829;padding:24px;max-width:380px;width:100%;animation:in .4s}
+#modal p{display:flex;justify-content:space-between;font-size:14px;margin:10px 0;border-bottom:1px solid var(--bd);padding-bottom:8px}
+footer{text-align:center;color:var(--mu);font-size:10px;letter-spacing:1px;margin:30px 0 10px}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<header>
- <div class="logo">POCKET<span>CEO</span></div>
- <div class="tag">BUSINESS SIMULATOR<br>VERSION 0.1</div>
-</header>
-
-<h1>Welcome, CEO.</h1>
-<div class="muted">Your journey starts with one decision.</div>
-
-<div class="card">
- <div class="muted">AVAILABLE CAPITAL</div>
- <div class="balance" id="cash">₹10,00,000</div>
- <div class="muted">Your starting business capital</div>
-</div>
+<section class="glass hero" id="top">
+ <div class="nav">
+  <div class="logo">POCKET<b>CEO</b></div>
+  <div class="pillnav" id="pn">
+   <button class="on" data-t="top">Home</button><button data-t="empire">Empire</button><button data-t="control">Control</button><button data-t="news">News</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="copy">
+   <div class="arrows"><button onclick="step(-1)">‹</button><button onclick="step(1)">›</button></div>
+   <div id="txt"><h1 id="h1"></h1><p id="hp"></p></div>
+   <div class="row"><button onclick="openBusiness()">Start a business</button><button class="ghost" onclick="nextDay()">Advance day →</button></div>
+  </div>
+  <div class="stage" id="stage">
+   <div class="chip" id="chip">CAPITAL</div>
+   <div class="sh"></div>
+   <div class="tilt" id="tilt"><div id="visual"></div></div>
+  </div>
+  <div class="price">
+   <small>AVAILABLE CAPITAL</small>
+   <div class="big" id="cash">₹10,00,000</div>
+   <div class="old">₹10,00,000 start</div>
+   <small>CHOOSE YOUR MARKET</small>
+   <div class="pills"><button class="pill on" data-m="India">India</button><button class="pill" data-m="Global">Global</button></div>
+  </div>
+ </div>
+ <div class="tagline">Confidence, built one decision at a time.</div>
+ <button class="next" id="next" onclick="step(1)" aria-label="Next theme"></button>
+</section>
 
 <div class="stats">
- <div class="stat">
-  <div class="muted">DAY</div>
-  <strong id="day">01</strong>
- </div>
- <div class="stat">
-  <div class="muted">COMPANIES</div>
-  <strong id="count">0</strong>
- </div>
- <div class="stat">
-  <div class="muted">DAILY REVENUE</div>
-  <strong id="revenue">₹0</strong>
- </div>
- <div class="stat">
-  <div class="muted">REPUTATION</div>
-  <strong id="rep">50/100</strong>
- </div>
+ <div class="glass stat"><div class="muted">DAY</div><strong id="day">01</strong></div>
+ <div class="glass stat"><div class="muted">COMPANIES</div><strong id="count">0</strong></div>
+ <div class="glass stat"><div class="muted">TOTAL REVENUE</div><strong id="revenue">₹0</strong></div>
+ <div class="glass stat"><div class="muted">REPUTATION</div><strong id="rep">50/100</strong></div>
 </div>
 
-<div class="card">
- <h3>YOUR EMPIRE</h3>
- <div class="muted">Build something from nothing.</div>
- <div id="companies">
-  <p class="muted">No businesses yet. Your first move awaits.</p>
- </div>
- <button onclick="openBusiness()" style="width:100%;margin-top:12px">
- + START A BUSINESS
- </button>
+<div class="glass card" id="empire">
+ <h3>YOUR EMPIRE</h3><div class="muted">Build something from nothing.</div>
+ <div id="companies"></div>
 </div>
 
-<div class="card">
+<div class="glass card" id="businessForm" style="display:none">
+ <h3>CREATE YOUR COMPANY</h3><div class="muted">Choose your first industry.</div>
+ <input id="companyName" placeholder="Company name" maxlength="30">
+ <div class="ind" id="ind"></div>
+ <div class="row"><button onclick="createBusiness()">Launch company</button><button class="ghost" onclick="closeBusiness()">Cancel</button></div>
+</div>
+
+<div class="glass card">
  <h3>MARKET OVERVIEW</h3>
- <div class="muted">Choose your playing market.</div>
- <select id="market">
-  <option value="India">India</option>
-  <option value="Global">Global</option>
- </select>
- <p class="muted" id="marketText">Indian market selected.</p>
+ <p class="muted" id="marketText" style="margin:8px 0 0">Indian market selected. Simulation currency: INR.</p>
 </div>
 
-<div class="card">
- <h3>CEO CONTROL ROOM</h3>
- <div class="muted">One turn represents one business day.</div>
- <div class="actions">
-  <button onclick="nextDay()">ADVANCE DAY →</button>
-  <button class="secondary" onclick="showReport()">FINANCIAL REPORT</button>
- </div>
+<div class="glass card" id="control">
+ <h3>CEO CONTROL ROOM</h3><div class="muted">One turn represents one business day.</div>
+ <div class="row" style="margin-top:14px"><button onclick="nextDay()">Advance day →</button><button class="ghost" onclick="showReport()">Financial report</button></div>
 </div>
 
-<div class="card">
- <h3>MARKET NEWS & EVENTS</h3>
- <div id="log">
-  <p>Day 01 — Welcome to the business world.</p>
- </div>
+<div class="glass card" id="news">
+ <h3>MARKET NEWS &amp; EVENTS</h3>
+ <div id="log"><p>Day 01 — Welcome to the business world.</p></div>
 </div>
 
-<div id="businessForm" class="card" style="display:none">
- <h3>CREATE YOUR COMPANY</h3>
- <div class="muted">Choose your first industry.</div>
- <input id="companyName" placeholder="Company name">
- <select id="industry">
-  <option value="Technology">Technology — ₹2,00,000</option>
-  <option value="Food">Food & Beverage — ₹1,00,000</option>
-  <option value="Fashion">Fashion — ₹1,50,000</option>
-  <option value="Retail">Retail — ₹2,50,000</option>
-  <option value="Media">Media — ₹75,000</option>
- </select>
- <button onclick="createBusiness()">LAUNCH COMPANY</button>
- <button class="secondary" onclick="closeBusiness()">CANCEL</button>
+<footer>POCKET CEO © 2026 · BUILT FOR FUTURE FOUNDERS</footer>
 </div>
 
-<footer>
-POCKET CEO © 2026 · BUILT FOR FUTURE FOUNDERS
-</footer>
+<div id="toast"></div>
+<div id="modal" onclick="this.classList.remove('on')"><div class="glass" onclick="event.stopPropagation()"><div id="mbody"></div><button style="width:100%;margin-top:10px" onclick="document.getElementById('modal').classList.remove('on')">Close</button></div></div>
 
 <script>
-let cash=1000000;
-let day=1;
-let reputation=50;
-let companies=[];
-let totalRevenue=0;
+const $=id=>document.getElementById(id);
+const T=[
+{n:'CAPITAL',h:['Build without','fear.'],p:'Start with one decision. Launch a company and put your capital to work.',c:['#8b6cff','#2b1b72','#0a0720'],k:['#fff0b8','#e8b64a','#7d4f0e']},
+{n:'PROFIT',h:['Profit looks','good on you.'],p:'Revenue minus expenses. Every green day compounds into a bigger empire.',c:['#19d68a','#08603f','#03150e'],k:['#d8ffe9','#2fd68a','#0b5a3a']},
+{n:'LOSS',h:['Losses teach','faster.'],p:'Slowdowns happen. Learn where money leaves the business and how to recover.',c:['#ff4a63','#7d1022','#1a0309'],k:['#ffe0e4','#ff5468','#7a1022']},
+{n:'REVENUE',h:['Revenue is','the pulse.'],p:'Total sales before costs. Grow it steadily and your reputation grows with it.',c:['#3aa0ff','#0c4283','#040f21'],k:['#dcefff','#3a9dff','#0b3a78']}];
+let th=0,busy=false;
 
-const costs={
- Technology:200000,
- Food:100000,
- Fashion:150000,
- Retail:250000,
- Media:75000
-};
+let cash=1000000,day=1,reputation=50,companies=[],totalRevenue=0,shown=cash,pick="Technology";
+const costs={Technology:200000,Food:100000,Fashion:150000,Retail:250000,Media:75000};
+const income={Technology:18000,Food:9000,Fashion:12000,Retail:20000,Media:6500};
+const label={Technology:"Technology",Food:"Food & Beverage",Fashion:"Fashion",Retail:"Retail",Media:"Media"};
 
-const income={
- Technology:18000,
- Food:9000,
- Fashion:12000,
- Retail:20000,
- Media:6500
-};
+function money(n){return "₹"+Math.floor(n).toLocaleString("en-IN")}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
 
-function money(n){
- return "₹"+Math.floor(n).toLocaleString("en-IN");
+function coins(){
+ const n=Math.max(1,Math.min(9,Math.floor(cash/150000)));
+ let s='<svg viewBox="0 0 200 250"><defs><linearGradient id="sd" x1="0" x2="1"><stop offset="0" stop-color="var(--k3)"/><stop offset=".45" stop-color="var(--k2)"/><stop offset="1" stop-color="var(--k3)"/></linearGradient><linearGradient id="tp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--k1)"/><stop offset="1" stop-color="var(--k2)"/></linearGradient></defs>';
+ for(let i=0;i<n;i++){
+  const y=210-i*17,o=(i%2?3:-3);
+  s+='<g transform="translate('+o+','+y+')"><ellipse cx="100" cy="14" rx="62" ry="17" fill="url(#sd)"/><rect x="38" y="0" width="124" height="14" fill="url(#sd)"/><ellipse cx="100" cy="0" rx="62" ry="17" fill="url(#tp)"/><ellipse cx="100" cy="0" rx="48" ry="12" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>';
+  if(i===n-1)s+='<text x="100" y="5" text-anchor="middle" font-size="15" font-weight="800" fill="var(--k3)" font-family="Montserrat,Arial">₹</text>';
+  s+='</g>';
+ }
+ return s+'</svg>';
+}
+
+function setTheme(i,anim){
+ th=(i+T.length)%T.length;const t=T[th],r=document.documentElement.style;
+ t.c.forEach((v,j)=>r.setProperty("--c"+(j+1),v));
+ t.k.forEach((v,j)=>r.setProperty("--k"+(j+1),v));
+ const nx=T[(th+1)%T.length];
+ $("next").style.background="linear-gradient(135deg,"+nx.k[0]+","+nx.k[1]+")";
+ $("chip").textContent=t.n;
+ const v=$("visual"),paint=()=>{$("h1").innerHTML=t.h.join("<br>");$("hp").textContent=t.p;v.innerHTML=coins()};
+ if(!anim||!v.animate){paint();return}
+ busy=true;
+ const a=v.animate([{opacity:1,transform:"none",filter:"blur(0)"},{opacity:0,transform:"translate(-60px,-40px) scale(.55)",filter:"blur(10px)"}],{duration:360,easing:"ease-in",fill:"forwards"});
+ $("txt").animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});
+ a.onfinish=()=>{
+  a.cancel();paint();
+  $("txt").getAnimations().forEach(x=>x.cancel());
+  $("txt").animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:500,easing:"ease-out"});
+  v.animate([{opacity:0,transform:"translate(70px,50px) scale(.5)",filter:"blur(12px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:700,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>busy=false;
+ };
+}
+function step(d){if(!busy)setTheme(th+d,true)}
+
+function tween(from,to){
+ const t0=performance.now();
+ (function f(t){const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);
+  $("cash").textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f);else shown=to})(t0);
 }
 
 function update(){
- document.getElementById("cash").innerText=money(cash);
- document.getElementById("day").innerText=String(day).padStart(2,"0");
- document.getElementById("count").innerText=companies.length;
- document.getElementById("revenue").innerText=money(totalRevenue);
- document.getElementById("rep").innerText=reputation+"/100";
-
- let area=document.getElementById("companies");
- if(companies.length===0){
-  area.innerHTML='<p class="muted">No businesses yet. Your first move awaits.</p>';
- }else{
-  area.innerHTML=companies.map(c=>
-   '<div class="company"><strong>'+c.name+
-   '</strong><div class="muted">'+c.industry+
-   ' · Daily income: '+money(c.income)+'</div></div>'
-  ).join("");
- }
+ tween(shown,cash);
+ $("day").innerText=String(day).padStart(2,"0");
+ $("count").innerText=companies.length;
+ $("revenue").innerText=money(totalRevenue);
+ $("rep").innerText=reputation+"/100";
+ $("companies").innerHTML=companies.length===0?'<p class="muted">No businesses yet. Your first move awaits.</p>':
+  companies.map(c=>'<div class="company"><strong>'+esc(c.name)+'</strong><div class="muted">'+label[c.industry]+' · Daily income: '+money(c.income)+'</div></div>').join("");
 }
 
-function openBusiness(){
- document.getElementById("businessForm").style.display="block";
- document.getElementById("businessForm").scrollIntoView({behavior:"smooth"});
-}
-
-function closeBusiness(){
- document.getElementById("businessForm").style.display="none";
-}
+function openBusiness(){const f=$("businessForm");f.style.display="block";f.scrollIntoView({behavior:"smooth"})}
+function closeBusiness(){$("businessForm").style.display="none"}
 
 function createBusiness(){
- let name=document.getElementById("companyName").value.trim();
- let industry=document.getElementById("industry").value;
- let cost=costs[industry];
-
- if(!name){
-  alert("Enter a company name first!");
-  return;
- }
- if(cash<cost){
-  alert("Not enough capital!");
-  return;
- }
-
+ const name=$("companyName").value.trim(),cost=costs[pick];
+ if(!name){toast("Enter a company name first!");return}
+ if(cash<cost){toast("Not enough capital!");return}
  cash-=cost;
- companies.push({
-  name:name,
-  industry:industry,
-  income:income[industry]
- });
-
+ companies.push({name:name,industry:pick,income:income[pick]});
  reputation=Math.min(100,reputation+3);
- addLog("You launched "+name+" in "+industry+"!");
- document.getElementById("companyName").value="";
- closeBusiness();
- update();
+ addLog("You launched "+name+" in "+label[pick]+"!");
+ $("companyName").value="";
+ closeBusiness();update();setTheme(0,true);
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function nextDay(){
- if(day>=365){
-  alert("Year 1 completed!");
-  return;
- }
-
+ if(day>=365){toast("Year 1 completed!");return}
  day++;
- let earned=0;
- let expenses=0;
-
+ let earned=0,expenses=0;
  companies.forEach(c=>{
-  let revenue=Math.floor(c.income*(0.8+Math.random()*0.4));
-  let expense=Math.floor(revenue*0.4);
-  earned+=revenue;
-  expenses+=expense;
+  const revenue=Math.floor(c.income*(0.8+Math.random()*0.4));
+  earned+=revenue;expenses+=Math.floor(revenue*0.4);
  });
-
- let profit=earned-expenses;
- cash+=profit;
- totalRevenue+=earned;
-
- let event=Math.random();
-
- if(event<0.15){
-  let loss=Math.min(cash,5000+Math.floor(Math.random()*15000));
-  cash-=loss;
-  reputation=Math.max(0,reputation-2);
-  addLog("Market slowdown! Unexpected losses: "+money(loss));
- }else if(event>0.85){
+ const profit=earned-expenses;
+ cash+=profit;totalRevenue+=earned;
+ const ev=Math.random();let mood=profit>0?1:0;
+ if(ev<0.15){
+  const loss=Math.min(cash,5000+Math.floor(Math.random()*15000));
+  cash-=loss;reputation=Math.max(0,reputation-2);mood=2;
+  addLog("Market slowdown! Unexpected losses: "+money(loss),"bad");
+ }else if(ev>0.85){
   reputation=Math.min(100,reputation+2);
-  addLog("Positive market sentiment! Your reputation improved.");
+  addLog("Positive market sentiment! Your reputation improved.","good");
  }else{
-  addLog("Day "+day+": Operations completed. Net profit: "+money(profit));
+  addLog("Operations completed. Net profit: "+money(profit),profit>0?"good":"");
  }
-
  update();
+ if(mood!==th)setTheme(mood,true);else $("visual").innerHTML=coins();
 }
 
 function showReport(){
- let invested=companies.reduce((sum,c)=>sum+costs[c.industry],0);
- alert(
-  "FINANCIAL REPORT\n\n"+
-  "Day: "+day+
-  "\nCash: "+money(cash)+
-  "\nTotal revenue: "+money(totalRevenue)+
-  "\nCompanies: "+companies.length+
-  "\nInitial business costs: "+money(invested)+
-  "\nReputation: "+reputation+"/100"
- );
+ const invested=companies.reduce((s,c)=>s+costs[c.industry],0);
+ $("mbody").innerHTML='<h3>FINANCIAL REPORT</h3>'+
+  [["Day",day],["Cash",money(cash)],["Total revenue",money(totalRevenue)],["Companies",companies.length],["Initial business costs",money(invested)],["Reputation",reputation+"/100"]].map(r=>'<p><span class="muted">'+r[0]+'</span><strong>'+r[1]+'</strong></p>').join("");
+ $("modal").classList.add("on");setTheme(3,true);
 }
 
-function addLog(message){
- let log=document.getElementById("log");
- let p=document.createElement("p");
- p.innerText="Day "+day+" — "+message;
- log.prepend(p);
+function addLog(m,cls){
+ const p=document.createElement("p");
+ p.className=cls||"";p.textContent="Day "+String(day).padStart(2,"0")+" — "+m;
+ $("log").prepend(p);
 }
 
-document.getElementById("market").addEventListener("change",function(){
- document.getElementById("marketText").innerText=
- this.value+" market selected. Simulation currency: INR.";
+document.querySelectorAll(".pill").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("marketText").innerText=b.dataset.m+" market selected. Simulation currency: INR.";
 });
+document.querySelectorAll("#pn button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#pn button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $(b.dataset.t).scrollIntoView({behavior:"smooth"});
+});
+$("ind").innerHTML=Object.keys(costs).map(k=>'<button data-k="'+k+'" class="'+(k===pick?"on":"")+'">'+label[k]+'<br><span style="opacity:.6">'+money(costs[k])+'</span></button>').join("");
+$("ind").onclick=e=>{const b=e.target.closest("button");if(!b)return;pick=b.dataset.k;document.querySelectorAll("#ind button").forEach(x=>x.classList.toggle("on",x===b))};
 
-update();
+const stage=$("stage");
+stage.addEventListener("pointermove",e=>{
+ const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ $("tilt").style.transform="rotateY("+(x*28)+"deg) rotateX("+(-y*20)+"deg)";
+});
+stage.addEventListener("pointerleave",()=>$("tilt").style.transform="");
+
+setTheme(0,false);update();
 </script>
 </body>
 </html>
-
