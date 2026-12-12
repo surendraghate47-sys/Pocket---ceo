@@ -1,7 +1,5 @@
- <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pocket CEO</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
@@ -9,290 +7,288 @@
 @property --c1{syntax:'<color>';inherits:true;initial-value:#8b6cff}
 @property --c2{syntax:'<color>';inherits:true;initial-value:#2b1b72}
 @property --c3{syntax:'<color>';inherits:true;initial-value:#0a0720}
-:root{--c1:#8b6cff;--c2:#2b1b72;--c3:#0a0720;--k1:#fff0b8;--k2:#e8b64a;--k3:#7d4f0e;
---tx:#f4f5fb;--mu:rgba(244,245,251,.62);--gl:rgba(255,255,255,.07);--bd:rgba(255,255,255,.13);
-transition:--c1 .9s,--c2 .9s,--c3 .9s;color-scheme:dark;box-sizing:border-box;
-padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--c1:#8b6cff;--c2:#2b1b72;--c3:#0a0720;--k1:#fff0b8;--k2:#e8b64a;--k3:#7d4f0e;--mu:rgba(244,245,251,.62);--bd:rgba(255,255,255,.13);transition:--c1 .9s,--c2 .9s,--c3 .9s;color-scheme:dark;padding-top:env(safe-area-inset-top,0)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:14px;color:var(--tx);font-family:Montserrat,Arial,sans-serif;background:var(--c3);min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 85% 0%,var(--c1),transparent 65%),radial-gradient(80% 60% at 0% 100%,var(--c2),transparent 70%),linear-gradient(160deg,var(--c2),var(--c3))}
-.wrap{max-width:1000px;margin:0 auto}
-.glass{background:var(--gl);border:1px solid var(--bd);border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px -25px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18)}
-.hero{padding:16px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(0,0,0,.28))}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-weight:800;letter-spacing:2px;font-size:13px;white-space:nowrap}.logo b{color:var(--k2)}
-.pillnav{display:flex;gap:2px;background:rgba(0,0,0,.3);border-radius:99px;padding:4px;overflow-x:auto;scrollbar-width:none}
-.pillnav button{background:none;color:#fff;padding:8px 12px;font-size:11px;border-radius:99px;white-space:nowrap;box-shadow:none}
-.pillnav button.on{background:#fff;color:#111}
-.grid{display:grid;gap:8px;margin-top:20px}
+body{margin:0;padding:14px;color:#f4f5fb;font-family:Montserrat,Arial,sans-serif;background:var(--c3);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 85% 0,var(--c1),transparent 65%),radial-gradient(80% 60% at 0 100%,var(--c2),transparent 70%),linear-gradient(160deg,var(--c2),var(--c3))}
+.wrap{max-width:1000px;margin:auto}
+.glass{background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px -25px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;position:sticky;top:8px;z-index:10;border-radius:99px;animation:br 4s infinite}
+@keyframes br{50%{box-shadow:0 30px 60px -25px rgba(0,0,0,.65),0 0 36px -10px var(--c1)}}
+.logo{font-weight:800;letter-spacing:2px;font-size:13px;white-space:nowrap;padding-left:6px}.logo b{color:var(--k2)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4a63;margin-right:6px;animation:pl 1s infinite}
+@keyframes pl{50%{transform:scale(1.7);opacity:.4}}
+.pn{display:flex;gap:2px;background:rgba(0,0,0,.3);border-radius:99px;padding:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.pn button{background:none;color:#fff;padding:8px 11px;font-size:11px;box-shadow:none;white-space:nowrap}
+.pn button.on{background:#fff;color:#111}
+.view{display:none;margin-top:14px}.view.on{display:block}
+.vh h2{margin:4px 0 0;font-size:clamp(26px,6vw,36px);font-weight:600;letter-spacing:-1px}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.hero{padding:16px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(0,0,0,.28));animation:br 4s infinite}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.grid{display:grid;gap:8px;position:relative;z-index:1}
 @media(min-width:780px){.grid{grid-template-columns:1.05fr 1.2fr .85fr;align-items:center;min-height:430px}}
-.arrows{display:flex;gap:8px;margin-bottom:14px}
-.arrows button{width:30px;height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);font-size:15px}
+.arrows{display:flex;gap:8px;margin:10px 0 14px}.arrows button{width:30px;height:30px;padding:0;background:rgba(255,255,255,.16);color:#fff}
 h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0 0 12px;font-weight:600;letter-spacing:-1px}
 .copy p{font-size:12px;line-height:1.7;color:var(--mu);max-width:300px;margin:0 0 16px}
-.stage{height:290px;display:grid;place-items:center;position:relative;perspective:900px;touch-action:pan-y}
-.tilt{transform-style:preserve-3d;transition:transform .2s ease-out}
-#visual{width:230px;will-change:transform,filter}
+.stage{height:290px;display:grid;place-items:center;position:relative;perspective:900px}
+.tilt{transition:transform .2s ease-out}#visual{width:230px}
 #visual svg{display:block;width:100%;overflow:visible;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
-.sh{position:absolute;bottom:14px;width:160px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(12px);animation:sh 5s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-14px) rotate(1.6deg)}}
-@keyframes sh{50%{transform:scale(.78);opacity:.55}}
-.price{text-align:left}
-@media(min-width:780px){.price{text-align:right}}
-.price small{display:block;font-size:10px;letter-spacing:1.5px;color:var(--mu)}
-.big{font-size:clamp(30px,7vw,38px);font-weight:600;margin:4px 0}
-.old{font-size:16px;color:var(--mu);text-decoration:line-through;margin-bottom:14px}
-.pills{display:flex;gap:8px;margin:8px 0 16px}
-@media(min-width:780px){.pills{justify-content:flex-end}}
-.pill{width:auto;padding:10px 16px;border-radius:99px;font-size:12px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
-.pill.on{background:#fff;color:#111}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-button{font-family:inherit;font-weight:600;font-size:13px;border:0;border-radius:99px;padding:13px 20px;cursor:pointer;color:#111;background:#fff;transition:transform .15s,box-shadow .25s,filter .25s;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
-button:hover{filter:brightness(1.06);box-shadow:0 12px 30px -8px var(--c1)}
-button:active{transform:scale(.95)}
-button.ghost{background:rgba(255,255,255,.14);color:#fff}
-.tagline{text-align:center;font-size:12px;margin-top:14px;color:var(--mu)}
-.next{position:absolute;right:16px;bottom:16px;width:56px;height:56px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.4);animation:fl 5s ease-in-out infinite}
+.sh{position:absolute;bottom:14px;width:160px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(12px);animation:sh 5s infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(1.6deg)}}@keyframes sh{50%{transform:scale(.78);opacity:.55}}
+.price small,.muted{color:var(--mu);font-size:11px;letter-spacing:1px}
+.price{text-align:left}@media(min-width:780px){.price{text-align:right}}
+.big{font-size:clamp(30px,7vw,38px);font-weight:600;margin:4px 0}.big2{font-size:22px;font-weight:600;margin:4px 0}
+.old{font-size:15px;color:var(--mu);text-decoration:line-through;margin-bottom:12px}
 .chip{position:absolute;top:0;left:0;font-size:10px;letter-spacing:2px;font-weight:800;padding:7px 12px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--bd)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-@media(min-width:780px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{padding:16px;border-radius:20px}
-.muted{color:var(--mu);font-size:11px;letter-spacing:1px}
-.stat strong{display:block;font-size:20px;margin-top:8px;font-weight:600}
-.card{padding:20px;margin-top:14px}
-h3{margin:0 0 4px;font-size:14px;letter-spacing:2px}
-.company{border-bottom:1px solid var(--bd);padding:13px 0;font-size:14px}
-.company:last-child{border:0}
-input{width:100%;margin:10px 0;background:rgba(0,0,0,.3);color:#fff;border:1px solid var(--bd);padding:14px;border-radius:14px;font-family:inherit;font-size:14px}
-.ind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}
-.ind button{background:rgba(255,255,255,.1);color:#fff;border-radius:16px;font-size:12px;padding:12px;box-shadow:none;text-align:left}
-.ind button.on{background:#fff;color:#111}
-#log p{font-size:13px;color:var(--mu);border-bottom:1px solid var(--bd);padding:0 0 10px;margin:10px 0;animation:in .5s}
+.next{position:absolute;right:16px;bottom:16px;width:56px;height:56px;padding:0;border:2px solid rgba(255,255,255,.4);z-index:2;animation:fl 5s infinite}
+.row{display:flex;gap:10px;flex-wrap:wrap}.between{justify-content:space-between;align-items:center}
+button{font-family:inherit;font-weight:600;font-size:13px;border:0;border-radius:99px;padding:13px 20px;cursor:pointer;color:#111;background:#fff;transition:transform .15s,box-shadow .25s,filter .25s;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+button:hover{filter:brightness(1.06);box-shadow:0 12px 30px -8px var(--c1)}button:active{transform:scale(.95)}
+button.ghost{background:rgba(255,255,255,.14);color:#fff}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.pills button{padding:10px 14px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none;font-size:13px}.pills button.on{background:#fff;color:#111}
+.sw{width:34px;height:34px;padding:0;border:2px solid transparent}.sw.on{border-color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media(min-width:780px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:16px;border-radius:20px}.stat strong{display:block;font-size:19px;margin-top:8px;font-weight:600}
+.card{padding:20px;margin-top:14px}h3{margin:0 0 4px;font-size:14px;letter-spacing:2px}
+.company{border-bottom:1px solid var(--bd);padding:13px 0;font-size:14px}.company:last-child{border:0}
+.ecg{width:100%;height:90px;display:block;margin-top:8px}
+.tick{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;margin-top:10px}
+input{width:100%;margin:8px 0;background:rgba(0,0,0,.3);color:#fff;border:1px solid var(--bd);padding:13px;border-radius:14px;font-family:inherit;font-size:14px}
+.ind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.ind button{background:rgba(255,255,255,.1);color:#fff;border-radius:16px;font-size:12px;padding:12px;text-align:left;box-shadow:none}.ind button.on{background:#fff;color:#111}
+.lg{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:10px}
+.les{background:rgba(255,255,255,.08);color:#fff;border-radius:18px;text-align:left;padding:14px;box-shadow:none;font-size:12px}
+.ach{padding:14px;border-radius:18px;background:rgba(255,255,255,.05);font-size:12px;opacity:.5}.ach.on{opacity:1;background:rgba(255,255,255,.14)}
+.bar{height:10px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--k2),var(--k1));transition:width .6s}
+.mentor{display:flex;gap:12px;align-items:flex-start}.mentor .av{font-size:34px;animation:fl 4s infinite}
+.bub{font-size:13px;line-height:1.6;background:rgba(255,255,255,.1);padding:12px 14px;border-radius:4px 18px 18px 18px}
+.chk{display:flex;gap:10px;align-items:center;font-size:13px;padding:7px 0}
+details{border-bottom:1px solid var(--bd);padding:10px 0;font-size:13px}summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin:8px 0 0;line-height:1.6}
+#log p{font-size:13px;color:var(--mu);border-bottom:1px solid var(--bd);margin:10px 0;padding-bottom:10px;animation:in .5s}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
 .good{color:#58e0a6}.bad{color:#ff7b8a}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:#fff;color:#111;padding:12px 20px;border-radius:99px;font-size:13px;font-weight:600;transition:.4s;z-index:20;max-width:90vw;text-align:center;pointer-events:none}
-#toast.on{transform:translate(-50%,0);opacity:1}
-#modal{position:fixed;inset:0;z-index:15;display:none;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:20px}
-#modal.on{display:grid}
-#modal .glass{background:#141829;padding:24px;max-width:380px;width:100%;animation:in .4s}
-#modal p{display:flex;justify-content:space-between;font-size:14px;margin:10px 0;border-bottom:1px solid var(--bd);padding-bottom:8px}
-footer{text-align:center;color:var(--mu);font-size:10px;letter-spacing:1px;margin:30px 0 10px}
-</style>
-</head>
-<body>
-<div class="wrap">
+.pl{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin:8px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#111;padding:12px 20px;border-radius:99px;font-size:13px;font-weight:600;transition:.4s;z-index:40;max-width:90vw;text-align:center;pointer-events:none}#toast.on{transform:translate(-50%,0);opacity:1}
+#modal{position:fixed;inset:0;z-index:35;display:none;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:20px}#modal.on{display:grid}
+#modal .glass{background:#141829;padding:24px;max-width:400px;width:100%;max-height:85vh;overflow:auto;animation:in .4s}
+#modal p{font-size:14px;line-height:1.6}
+#modal p.r{display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);padding-bottom:8px}
+#modal .o{display:block;width:100%;margin:8px 0;background:rgba(255,255,255,.1);color:#fff;text-align:left;box-shadow:none}
+footer{text-align:center;color:var(--mu);font-size:10px;letter-spacing:1px;margin:30px 0 10px;line-height:1.8}
+</style></head><body><div class="wrap">
 
-<section class="glass hero" id="top">
- <div class="nav">
-  <div class="logo">POCKET<b>CEO</b></div>
-  <div class="pillnav" id="pn">
-   <button class="on" data-t="top">Home</button><button data-t="empire">Empire</button><button data-t="control">Control</button><button data-t="news">News</button>
-  </div>
- </div>
- <div class="grid">
-  <div class="copy">
-   <div class="arrows"><button onclick="step(-1)">‹</button><button onclick="step(1)">›</button></div>
-   <div id="txt"><h1 id="h1"></h1><p id="hp"></p></div>
-   <div class="row"><button onclick="openBusiness()">Start a business</button><button class="ghost" onclick="nextDay()">Advance day →</button></div>
-  </div>
-  <div class="stage" id="stage">
-   <div class="chip" id="chip">CAPITAL</div>
-   <div class="sh"></div>
-   <div class="tilt" id="tilt"><div id="visual"></div></div>
-  </div>
-  <div class="price">
-   <small>AVAILABLE CAPITAL</small>
-   <div class="big" id="cash">₹10,00,000</div>
-   <div class="old">₹10,00,000 start</div>
-   <small>CHOOSE YOUR MARKET</small>
-   <div class="pills"><button class="pill on" data-m="India">India</button><button class="pill" data-m="Global">Global</button></div>
-  </div>
- </div>
- <div class="tagline">Confidence, built one decision at a time.</div>
- <button class="next" id="next" onclick="step(1)" aria-label="Next theme"></button>
+<div class="glass top"><div class="logo"><span class="dot"></span>POCKET<b>CEO</b></div>
+<div class="pn" id="pn"><button class="on">Intro</button><button>Empire</button><button>Trade</button><button>Control</button><button>Academy</button><button>Goals</button></div>
+<button class="ghost" id="mu" style="padding:9px 12px" onclick="mute()">🔊</button></div>
+
+<!-- 1 INTRO -->
+<section class="view on">
+<div class="glass hero"><canvas id="rain"></canvas><div class="grid">
+<div class="copy"><div class="muted" id="hey" style="font-weight:600"></div>
+<div class="arrows"><button onclick="step(-1)">‹</button><button onclick="step(1)">›</button></div>
+<div id="txt"><h1 id="h1"></h1><p id="hp"></p></div>
+<div class="row"><button onclick="go(1)">Start your journey →</button><button class="ghost" onclick="go(2)">Open trading</button></div></div>
+<div class="stage" id="stage"><div class="chip" id="chip"></div><div class="sh"></div><div class="tilt" id="tilt"><div id="visual"></div></div></div>
+<div class="price"><small>NET WORTH</small><div class="big" id="nw"></div><div class="old">₹10,00,000 start</div><small>CASH</small><div class="big2" id="cash"></div></div></div>
+<button class="next" id="next" onclick="step(1)"></button></div>
+<div class="glass card"><div class="mentor"><div class="av">🧠</div><div><h3>COACH SAYS</h3><div class="bub" id="tip" style="margin-top:8px"></div></div></div></div>
+<div class="glass card"><div class="row between"><h3>DAILY 2-MIN LOOP</h3><span class="muted" id="stk"></span></div><div id="dq"></div><div class="muted">Finish all 3: +₹20,000 and 25 XP. Resets every day.</div></div>
+<div class="glass card"><div class="row between"><h3>MARKET HEARTBEAT</h3><span class="muted"><b id="bpm">72</b> BPM · LIVE</span></div><canvas id="ecg" class="ecg"></canvas><div class="tick" id="tick"></div></div>
 </section>
 
-<div class="stats">
- <div class="glass stat"><div class="muted">DAY</div><strong id="day">01</strong></div>
- <div class="glass stat"><div class="muted">COMPANIES</div><strong id="count">0</strong></div>
- <div class="glass stat"><div class="muted">TOTAL REVENUE</div><strong id="revenue">₹0</strong></div>
- <div class="glass stat"><div class="muted">REPUTATION</div><strong id="rep">50/100</strong></div>
-</div>
+<!-- 2 EMPIRE -->
+<section class="view"><div class="vh"><div class="muted">STEP 02</div><h2>Your Empire</h2></div>
+<div class="glass card"><h3>COMPANIES</h3><div class="muted">Launch a side hustle or startup, then upgrade it to earn more.</div><div id="companies"></div>
+<button style="width:100%;margin-top:12px" onclick="$('bf').style.display='block'">+ Start a business</button></div>
+<div class="glass card" id="bf" style="display:none"><h3>CREATE YOUR COMPANY</h3><input id="cn" placeholder="Company name" maxlength="30"><div class="ind" id="ind"></div>
+<div class="row"><button onclick="launch()">Launch company</button><button class="ghost" onclick="$('bf').style.display='none'">Cancel</button></div></div>
+<div class="foot"><button class="ghost" onclick="go(0)">← Back</button><button onclick="go(2)">Next: Trade →</button></div></section>
 
-<div class="glass card" id="empire">
- <h3>YOUR EMPIRE</h3><div class="muted">Build something from nothing.</div>
- <div id="companies"></div>
-</div>
+<!-- 3 TRADE -->
+<section class="view"><div class="vh"><div class="muted">STEP 03 · LIVE PRICES</div><h2>Trading Floor</h2></div>
+<div class="glass card"><div class="pills" id="at"></div>
+<div class="row between"><div><div class="big2" id="ap"></div><div class="muted" id="an"></div></div><div class="muted" id="ah"></div></div>
+<canvas id="ch" class="ecg" style="height:180px"></canvas>
+<div class="row" style="margin-top:12px"><button onclick="buy(1)">Buy 1</button><button onclick="buy(10)">Buy 10</button><button class="ghost" onclick="sell(1)">Sell 1</button><button class="ghost" onclick="sell(1e9)">Sell all</button></div></div>
+<div class="glass card"><h3>YOUR PORTFOLIO</h3><div id="pf"></div></div>
+<div class="foot"><button class="ghost" onclick="go(1)">← Back</button><button onclick="go(3)">Next: Control →</button></div></section>
 
-<div class="glass card" id="businessForm" style="display:none">
- <h3>CREATE YOUR COMPANY</h3><div class="muted">Choose your first industry.</div>
- <input id="companyName" placeholder="Company name" maxlength="30">
- <div class="ind" id="ind"></div>
- <div class="row"><button onclick="createBusiness()">Launch company</button><button class="ghost" onclick="closeBusiness()">Cancel</button></div>
-</div>
+<!-- 4 CONTROL -->
+<section class="view"><div class="vh"><div class="muted">STEP 04</div><h2>CEO Control Room</h2></div>
+<div class="stats"><div class="glass stat"><div class="muted">DAY</div><strong id="day"></strong></div><div class="glass stat"><div class="muted">COMPANIES</div><strong id="count"></strong></div><div class="glass stat"><div class="muted">TOTAL REVENUE</div><strong id="revenue"></strong></div><div class="glass stat"><div class="muted">REPUTATION</div><strong id="rep"></strong></div></div>
+<div class="glass card"><h3>RUN THE BUSINESS</h3><div class="muted">One turn = one business day.</div>
+<div class="row" style="margin-top:12px"><button onclick="nextDay()">Advance day →</button><button class="ghost" id="auto" onclick="toggleAuto()">▶ Live mode: OFF</button><button class="ghost" onclick="report()">Report</button></div></div>
+<div class="glass card"><h3>LAST DAY P&amp;L</h3><div class="pl">Revenue <b id="lr"></b></div><div class="pl">Expenses <b id="le"></b></div><div class="pl">Profit / Loss <b id="lp"></b></div>
+<div class="row"><button onclick="whyShow()">Why did this happen? 🤔</button><button class="ghost" onclick="undo()">↩ Undo day</button></div><div class="muted" style="margin-top:8px">Bad day? Learn from it, then undo (<span id="ud"></span> left).</div></div>
+<div class="glass card"><h3>NET WORTH GROWTH</h3><canvas id="nc" class="ecg" style="height:150px"></canvas></div>
+<div class="glass card"><h3>BANK LOAN</h3><div class="muted">Interest is the price of borrowing: 18% a year, charged daily.</div><div class="big2">Debt: <span id="debt"></span></div>
+<div class="row"><button onclick="borrow()">Borrow ₹1,00,000</button><button class="ghost" onclick="repay()">Repay ₹1,00,000</button></div></div>
+<div class="glass card"><h3>NEWS &amp; EVENTS</h3><div id="log"><p>Day 01 — Welcome to the business world.</p></div></div>
+<div class="foot"><button class="ghost" onclick="go(2)">← Back</button><button onclick="go(4)">Next: Academy →</button></div></section>
 
-<div class="glass card">
- <h3>MARKET OVERVIEW</h3>
- <p class="muted" id="marketText" style="margin:8px 0 0">Indian market selected. Simulation currency: INR.</p>
-</div>
+<!-- 5 ACADEMY -->
+<section class="view"><div class="vh"><div class="muted">STEP 05 · EARN XP</div><h2>CEO Academy</h2></div>
+<div class="glass card"><h3>LESSONS</h3><div class="muted">Read, pass the quiz, earn 30 XP.</div><div class="lg" id="ls"></div></div>
+<div class="glass card"><h3>PROFIT CALCULATOR</h3><div class="row"><input id="p1" type="number" value="50" oninput="calc()" style="width:48%"><input id="p2" type="number" value="30" oninput="calc()" style="width:48%"></div>
+<div class="muted">Price · Unit cost · Fixed costs · Units sold</div>
+<div class="row"><input id="p3" type="number" value="10000" oninput="calc()" style="width:48%"><input id="p4" type="number" value="600" oninput="calc()" style="width:48%"></div><div id="co" class="big2"></div></div>
+<div class="glass card"><h3>GLOSSARY</h3>
+<details><summary>Asset</summary><p>Anything of value your business owns: cash, stock, equipment.</p></details>
+<details><summary>Liability</summary><p>Money your business owes: loans, unpaid bills.</p></details>
+<details><summary>Equity</summary><p>Assets minus liabilities: what the owner really owns.</p></details>
+<details><summary>Inflation</summary><p>Prices rising over time, so each rupee buys less.</p></details>
+<details><summary>Stock</summary><p>A small ownership share in a company. Prices move with demand and news.</p></details>
+<details><summary>UPI &amp; Fintech</summary><p>Digital payments made buying and selling instant. Small businesses now get paid in seconds.</p></details></div>
+<div class="foot"><button class="ghost" onclick="go(3)">← Back</button><button onclick="go(5)">Next: Goals →</button></div></section>
 
-<div class="glass card" id="control">
- <h3>CEO CONTROL ROOM</h3><div class="muted">One turn represents one business day.</div>
- <div class="row" style="margin-top:14px"><button onclick="nextDay()">Advance day →</button><button class="ghost" onclick="showReport()">Financial report</button></div>
-</div>
+<!-- 6 GOALS -->
+<section class="view"><div class="vh"><div class="muted">STEP 06</div><h2>Goals &amp; You</h2></div>
+<div class="glass card"><h3 id="lv"></h3><div class="bar"><i id="xb"></i></div><div class="muted" id="xt"></div>
+<div class="row" style="margin-top:12px"><button onclick="share()">📤 Share my empire</button></div></div>
+<div class="glass card"><h3>MAKE IT YOURS</h3><input id="nm" placeholder="Your CEO name" maxlength="18" oninput="S.name=this.value.trim()||'CEO';update()">
+<div class="muted">AVATAR</div><div class="pills" id="avs"></div><div class="muted">BRAND COLOUR</div><div class="row" id="brs" style="margin-top:8px"></div></div>
+<div class="glass card"><h3>ACHIEVEMENTS</h3><div class="lg" id="ac"></div></div>
+<div class="glass card"><h3>PRIVACY</h3><p class="muted" style="line-height:1.7">No sign-up. Your progress is saved only on this device.</p>
+<button class="ghost" onclick="try{localStorage.removeItem('pceo6')}catch(e){};location.reload()">Reset game</button></div>
+<div class="foot"><button class="ghost" onclick="go(4)">← Back</button><button onclick="go(0)">Back to Intro ↺</button></div></section>
 
-<div class="glass card" id="news">
- <h3>MARKET NEWS &amp; EVENTS</h3>
- <div id="log"><p>Day 01 — Welcome to the business world.</p></div>
-</div>
-
-<footer>POCKET CEO © 2026 · BUILT FOR FUTURE FOUNDERS</footer>
-</div>
-
-<div id="toast"></div>
-<div id="modal" onclick="this.classList.remove('on')"><div class="glass" onclick="event.stopPropagation()"><div id="mbody"></div><button style="width:100%;margin-top:10px" onclick="document.getElementById('modal').classList.remove('on')">Close</button></div></div>
+<footer>POCKET CEO © 2026 · BUILT FOR FUTURE FOUNDERS<br>Simulation for learning. Not financial advice.</footer></div>
+<canvas id="cf"></canvas><div id="toast"></div>
+<div id="modal" onclick="this.classList.remove('on')"><div class="glass" onclick="event.stopPropagation()"><div id="mb"></div><button style="width:100%;margin-top:10px" onclick="$('modal').classList.remove('on')">Close</button></div></div>
 
 <script>
-const $=id=>document.getElementById(id);
-const T=[
-{n:'CAPITAL',h:['Build without','fear.'],p:'Start with one decision. Launch a company and put your capital to work.',c:['#8b6cff','#2b1b72','#0a0720'],k:['#fff0b8','#e8b64a','#7d4f0e']},
-{n:'PROFIT',h:['Profit looks','good on you.'],p:'Revenue minus expenses. Every green day compounds into a bigger empire.',c:['#19d68a','#08603f','#03150e'],k:['#d8ffe9','#2fd68a','#0b5a3a']},
-{n:'LOSS',h:['Losses teach','faster.'],p:'Slowdowns happen. Learn where money leaves the business and how to recover.',c:['#ff4a63','#7d1022','#1a0309'],k:['#ffe0e4','#ff5468','#7a1022']},
-{n:'REVENUE',h:['Revenue is','the pulse.'],p:'Total sales before costs. Grow it steadily and your reputation grows with it.',c:['#3aa0ff','#0c4283','#040f21'],k:['#dcefff','#3a9dff','#0b3a78']}];
-let th=0,busy=false;
-
-let cash=1000000,day=1,reputation=50,companies=[],totalRevenue=0,shown=cash,pick="Technology";
-const costs={Technology:200000,Food:100000,Fashion:150000,Retail:250000,Media:75000};
-const income={Technology:18000,Food:9000,Fashion:12000,Retail:20000,Media:6500};
-const label={Technology:"Technology",Food:"Food & Beverage",Fashion:"Fashion",Retail:"Retail",Media:"Media"};
-
-function money(n){return "₹"+Math.floor(n).toLocaleString("en-IN")}
-function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const $=id=>document.getElementById(id),V=[...document.querySelectorAll(".view")],TB=[...document.querySelectorAll("#pn button")];
+let cur=0,th=0,busy=false,sel=0,bpm=72,auto=null,pick="Thrift",ac,parts=[],cfr=0;
+const D={cash:1e6,day:1,rep:50,xp:0,lv:1,cos:[],rev:0,exp:0,loan:0,hold:{},cb:{},done:[],ach:[],trades:0,lr:0,le:0,paid:false,streak:0,last:"",name:"CEO",av:"🧑‍💼",br:0,hist:[1e6],undos:3,dq:{d:"",a:0,t:0,l:0,p:0},snap:null,mute:0,why:null};
+let S=JSON.parse(JSON.stringify(D));try{Object.assign(S,JSON.parse(localStorage.getItem("pceo6")||"{}"))}catch(e){}
+const costs={Thrift:75e3,Creator:1e5,Freelance:5e4,D2C:15e4,Kitchen:175e3,App:25e4},income={Thrift:6500,Creator:9e3,Freelance:4500,D2C:12e3,Kitchen:15e3,App:22e3};
+const LB={Thrift:"Thrift Reselling",Creator:"YouTube Channel",Freelance:"Freelancing",D2C:"D2C Brand",Kitchen:"Cloud Kitchen",App:"App Startup"};
+const AV=["🧑‍💼","👩‍💻","🦸","🧠","🦊","🚀"],BR=[["#8b6cff","#2b1b72","#0a0720"],["#ff8a1f","#7a3000","#1a0b00"],["#00c2ff","#00406b","#00101c"],["#ff4fa3","#6e0f43","#1a0310"],["#9be15d","#2d5a0f","#081404"]];
+const T=[{n:"CAPITAL",h:["Build without","fear."],p:"Start with one decision. Launch a company and put your capital to work.",c:BR[0],k:["#fff0b8","#e8b64a","#7d4f0e"]},
+{n:"PROFIT",h:["Profit looks","good on you."],p:"Revenue minus expenses. Every green day compounds into a bigger empire.",c:["#19d68a","#08603f","#03150e"],k:["#d8ffe9","#2fd68a","#0b5a3a"]},
+{n:"LOSS",h:["Losses teach","faster."],p:"Slowdowns happen. Find where money leaves the business and fix it.",c:["#ff4a63","#7d1022","#1a0309"],k:["#ffe0e4","#ff5468","#7a1022"]},
+{n:"REVENUE",h:["Revenue is","the pulse."],p:"Total sales before costs. Grow it steadily and reputation follows.",c:["#3aa0ff","#0c4283","#040f21"],k:["#dcefff","#3a9dff","#0b3a78"]}];
+T[0].c=BR[S.br]||BR[0];
+const A=[{k:"TECH",n:"TechNova",p:120,v:.03},{k:"FOOD",n:"FreshBite",p:80,v:.015},{k:"GOLD",n:"Gold",p:600,v:.008},{k:"CRPT",n:"CoinX",p:50,v:.06}];A.forEach(a=>{a.d=0;a.h=Array(60).fill(a.p)});
+const E=[["Viral trend boosts sales",r=>r*.3,"Demand spiked, so revenue grew faster than costs. Trends are great, but they fade. Don't build only on hype."],["Festival season demand",r=>r*.2,"Seasonal demand is predictable. Smart owners stock up early and plan offers."],["Supplier prices rose",r=>-r*.15,"Higher unit costs shrink your margin. Profit = Revenue − Expenses, so costs matter as much as sales."],["Tax audit fine",()=>-8000,"Taxes and compliance are fixed costs of doing business. Keep clean records."],["Big customer deal signed",r=>r*.25,"One big customer boosts revenue, but relying on one customer is a risk."]];
+const L=[["Revenue vs Profit","Revenue is total sales. Profit = Revenue − Expenses. Big sales with bigger costs is still a loss.","A shop sells ₹50,000 and spends ₹35,000. Profit?",["₹15,000","₹85,000","₹50,000"],0],
+["Profit Margin","Margin = Profit ÷ Revenue × 100. It shows how much of every rupee you keep.","Profit ₹20,000 on revenue ₹1,00,000. Margin?",["2%","20%","80%"],1],
+["Break-even","Break-even units = Fixed costs ÷ (Price − Unit cost). Sell fewer and you lose, more and you profit.","Fixed ₹10,000, price ₹50, unit cost ₹30. Break-even units?",["200","500","1000"],1],
+["Cash Flow","Profit on paper is not cash in the bank. Many healthy businesses die because cash runs out.","What kills a profitable business fastest?",["Too many customers","Running out of cash","Low prices"],1],
+["ROI","ROI = (Gain − Cost) ÷ Cost × 100. It lets you compare investments fairly.","Invest ₹1,00,000, get back ₹1,25,000. ROI?",["25%","125%","2.5%"],0],
+["Risk & Diversify","Higher potential return usually means higher risk. Spreading money across assets reduces the damage of one bad bet.","Which lowers risk?",["All-in on one stock","Diversifying","Borrowing more"],1]];
+const AC=[["First Company","Launch a company",()=>S.cos.length>=1],["₹1L Richer","Net worth +₹1,00,000",()=>nw()>=11e5],["Trader","Make 3 trades",()=>S.trades>=3],["Scholar","Pass 3 lessons",()=>S.done.length>=3],["Survivor","Reach day 30",()=>S.day>=30],["Tycoon","Own 3 companies",()=>S.cos.length>=3],["Debt-free","Borrow, then repay fully",()=>S.paid],["On Fire","3-day streak",()=>S.streak>=3]];
+const money=n=>(n<0?"-":"")+"₹"+Math.floor(Math.abs(n)).toLocaleString("en-IN"),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inc=c=>Math.floor(income[c.ind]*(1+.6*(c.lvl-1))),hv=()=>A.reduce((s,a)=>s+a.p*(S.hold[a.k]||0),0),nw=()=>S.cash+hv()+S.cos.reduce((s,c)=>s+costs[c.ind]*c.lvl,0)-S.loan;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
+function show(h){$("mb").innerHTML=h;$("modal").classList.add("on")}
 
-function coins(){
- const n=Math.max(1,Math.min(9,Math.floor(cash/150000)));
- let s='<svg viewBox="0 0 200 250"><defs><linearGradient id="sd" x1="0" x2="1"><stop offset="0" stop-color="var(--k3)"/><stop offset=".45" stop-color="var(--k2)"/><stop offset="1" stop-color="var(--k3)"/></linearGradient><linearGradient id="tp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--k1)"/><stop offset="1" stop-color="var(--k2)"/></linearGradient></defs>';
- for(let i=0;i<n;i++){
-  const y=210-i*17,o=(i%2?3:-3);
-  s+='<g transform="translate('+o+','+y+')"><ellipse cx="100" cy="14" rx="62" ry="17" fill="url(#sd)"/><rect x="38" y="0" width="124" height="14" fill="url(#sd)"/><ellipse cx="100" cy="0" rx="62" ry="17" fill="url(#tp)"/><ellipse cx="100" cy="0" rx="48" ry="12" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>';
-  if(i===n-1)s+='<text x="100" y="5" text-anchor="middle" font-size="15" font-weight="800" fill="var(--k3)" font-family="Montserrat,Arial">₹</text>';
-  s+='</g>';
- }
- return s+'</svg>';
-}
+/* sound, haptics, confetti */
+function snd(a,t){if(S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();a.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.09;o.type=t||"sine";o.frequency.value=f;g.gain.setValueAtTime(.05,s);g.gain.exponentialRampToValueAtTime(.001,s+.16);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.17)})}catch(e){}}
+function vib(n){if(!S.mute&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}}
+function mute(){S.mute=S.mute?0:1;$("mu").textContent=S.mute?"🔇":"🔊";update()}
+document.addEventListener("click",e=>{if(e.target.closest("button")){snd([520]);vib(8)}});
+function burst(){const c=$("cf");c.width=innerWidth;c.height=innerHeight;for(let i=0;i<90;i++)parts.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:"hsl("+Math.random()*360+",90%,60%)",l:90});if(!cfr)cfl()}
+function cfl(){const c=$("cf"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});cfr=parts.length?requestAnimationFrame(cfl):0}
 
-function setTheme(i,anim){
- th=(i+T.length)%T.length;const t=T[th],r=document.documentElement.style;
- t.c.forEach((v,j)=>r.setProperty("--c"+(j+1),v));
- t.k.forEach((v,j)=>r.setProperty("--k"+(j+1),v));
- const nx=T[(th+1)%T.length];
- $("next").style.background="linear-gradient(135deg,"+nx.k[0]+","+nx.k[1]+")";
- $("chip").textContent=t.n;
- const v=$("visual"),paint=()=>{$("h1").innerHTML=t.h.join("<br>");$("hp").textContent=t.p;v.innerHTML=coins()};
- if(!anim||!v.animate){paint();return}
- busy=true;
- const a=v.animate([{opacity:1,transform:"none",filter:"blur(0)"},{opacity:0,transform:"translate(-60px,-40px) scale(.55)",filter:"blur(10px)"}],{duration:360,easing:"ease-in",fill:"forwards"});
- $("txt").animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});
- a.onfinish=()=>{
-  a.cancel();paint();
-  $("txt").getAnimations().forEach(x=>x.cancel());
-  $("txt").animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:500,easing:"ease-out"});
-  v.animate([{opacity:0,transform:"translate(70px,50px) scale(.5)",filter:"blur(12px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:700,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>busy=false;
- };
-}
+function go(i){if(i===cur)return;const d=i>cur?1:-1;V[cur].classList.remove("on");V[i].classList.add("on");V[i].animate([{opacity:0,transform:"translateX("+44*d+"px)"},{opacity:1,transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"});cur=i;TB.forEach((t,j)=>t.classList.toggle("on",j===i));TB[i].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});scrollTo({top:0,behavior:"smooth"});if(i===2){ainfo();chart();pf()}if(i===3)line($("nc"),S.hist)}
+TB.forEach((t,i)=>t.onclick=()=>go(i));
+
+function coins(){const n=Math.max(1,Math.min(9,Math.floor(nw()/15e4)));let s='<svg viewBox="0 0 200 250"><defs><linearGradient id="sd" x1="0" x2="1"><stop offset="0" stop-color="var(--k3)"/><stop offset=".45" stop-color="var(--k2)"/><stop offset="1" stop-color="var(--k3)"/></linearGradient><linearGradient id="tp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--k1)"/><stop offset="1" stop-color="var(--k2)"/></linearGradient></defs>';
+for(let i=0;i<n;i++){s+='<g transform="translate('+(i%2?3:-3)+','+(210-i*17)+')"><ellipse cx="100" cy="14" rx="62" ry="17" fill="url(#sd)"/><rect x="38" width="124" height="14" fill="url(#sd)"/><ellipse cx="100" rx="62" ry="17" fill="url(#tp)"/><ellipse cx="100" rx="48" ry="12" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>'+(i===n-1?'<text x="100" y="5" text-anchor="middle" font-size="15" font-weight="800" fill="var(--k3)">₹</text>':'')+'</g>'}return s+"</svg>"}
+function setTheme(i,anim){th=(i+4)%4;const t=T[th],r=document.documentElement.style;t.c.forEach((v,j)=>r.setProperty("--c"+(j+1),v));t.k.forEach((v,j)=>r.setProperty("--k"+(j+1),v));const nx=T[(th+1)%4];$("next").style.background="linear-gradient(135deg,"+nx.k[0]+","+nx.k[1]+")";$("chip").textContent=t.n;
+const v=$("visual"),paint=()=>{$("h1").innerHTML=t.h.join("<br>");$("hp").textContent=t.p;v.innerHTML=coins()};if(!anim||cur!==0){paint();return}busy=true;
+const a=v.animate([{opacity:1,transform:"none",filter:"blur(0)"},{opacity:0,transform:"translate(-60px,-40px) scale(.55)",filter:"blur(10px)"}],{duration:360,easing:"ease-in",fill:"forwards"});
+a.onfinish=()=>{a.cancel();paint();$("txt").animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:500});v.animate([{opacity:0,transform:"translate(70px,50px) scale(.5)",filter:"blur(12px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:700,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>busy=false}}
 function step(d){if(!busy)setTheme(th+d,true)}
+function setBr(i){S.br=i;T[0].c=BR[i];setTheme(th);update()}
 
-function tween(from,to){
- const t0=performance.now();
- (function f(t){const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);
-  $("cash").textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f);else shown=to})(t0);
-}
+/* canvases */
+function fit(c){const d=devicePixelRatio||1,W=c.clientWidth*d;if(c.width!==W||!c.height){c.width=W;c.height=c.clientHeight*d}return d}
+const P=Array.from({length:28},()=>({x:Math.random(),y:Math.random(),s:7+Math.random()*13,v:.0006+Math.random()*.0012,ph:Math.random()*6}));
+function rain(t){const c=$("rain"),d=fit(c),x=c.getContext("2d"),k=T[th].k;x.clearRect(0,0,c.width,c.height);x.lineWidth=d;P.forEach(p=>{p.y+=p.v*16;if(p.y>1.1)p.y=-.1;const px=p.x*c.width+Math.sin(t/900+p.ph)*12*d,sx=Math.abs(Math.cos(t/400+p.ph));x.beginPath();x.ellipse(px,p.y*c.height,p.s*d*sx+1,p.s*d,0,0,7);x.fillStyle=k[1];x.fill();x.strokeStyle=k[0];x.stroke()})}
+function ecg(t){const c=$("ecg"),d=fit(c),x=c.getContext("2d"),w=c.width,h=c.height,k=T[th].k[1];x.clearRect(0,0,w,h);x.strokeStyle=k;x.lineWidth=2*d;x.shadowColor=k;x.shadowBlur=10*d;x.beginPath();
+for(let i=0;i<=w;i+=3){const tt=t/1000-(w-i)/w*4,p=((tt*bpm/60)%1+1)%1,y=p<.1?-Math.sin(p/.1*Math.PI)*.9:p<.15?Math.sin((p-.1)/.05*Math.PI)*.4:p<.35?-Math.sin((p-.15)/.2*Math.PI)*.2:0,py=h/2+y*h*.4;i?x.lineTo(i,py):x.moveTo(i,py)}x.stroke()}
+function loop(t){requestAnimationFrame(loop);if(cur===0){rain(t);ecg(t)}}
+function line(c,arr){if(!c.clientWidth||arr.length<2)return;const d=devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientHeight*d;const x=c.getContext("2d"),w=c.width,h=c.height,mn=Math.min(...arr),mx=Math.max(...arr),k=T[th].k[1],n=arr.length-1;x.lineWidth=2.5*d;x.strokeStyle=k;x.beginPath();
+arr.forEach((v,i)=>{const px=i/n*w,py=h-8*d-(v-mn)/(mx-mn||1)*(h-16*d);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();x.lineTo(w,h);x.lineTo(0,h);x.closePath();const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,k+"66");g.addColorStop(1,k+"00");x.fillStyle=g;x.fill()}
+const chart=()=>line($("ch"),A[sel].h);
+
+/* trading */
+function ainfo(){const a=A[sel];$("ap").textContent="₹"+a.p.toFixed(2);$("ap").className="big2 "+(a.d>=0?"good":"bad");$("an").textContent=a.n+" · "+(a.d>=0?"+":"")+(a.d*100).toFixed(2)+"%";$("ah").textContent="You hold: "+(S.hold[a.k]||0)}
+function pf(){$("pf").innerHTML=A.filter(a=>S.hold[a.k]>0).map(a=>{const q=S.hold[a.k],v=a.p*q,pl=v-S.cb[a.k];return'<div class="company"><strong>'+a.n+'</strong> × '+q+'<div class="muted">Value '+money(v)+' · <span class="'+(pl>=0?"good":"bad")+'">P/L '+(pl>=0?"+":"")+money(pl)+'</span></div></div>'}).join("")||'<p class="muted">No holdings yet. Buy your first asset.</p>'}
+$("at").innerHTML=A.map((a,i)=>'<button class="'+(i?"":"on")+'">'+a.k+'</button>').join("");
+[...$("at").children].forEach((b,i)=>b.onclick=()=>{sel=i;[...$("at").children].forEach(x=>x.classList.toggle("on",x===b));ainfo();chart()});
+setInterval(()=>{let m=0;A.forEach(a=>{const o=a.p;a.p=Math.max(5,a.p*(1+(Math.random()-.49)*a.v*2));a.d=a.p/o-1;m+=Math.abs(a.d);a.h.push(a.p);a.h.shift()});bpm=Math.round(Math.min(150,60+m/4*2500));$("bpm").textContent=bpm;
+$("tick").innerHTML=A.map(a=>'<span class="'+(a.d>=0?"good":"bad")+'">'+a.k+" "+a.p.toFixed(1)+(a.d>=0?" ▲":" ▼")+"</span>").join("");$("nw").textContent=money(nw());if(cur===2){ainfo();chart();pf()}},1500);
+function buy(n){const a=A[sel],c=a.p*n;if(S.cash<c)return toast("Not enough cash!");S.cash-=c;S.hold[a.k]=(S.hold[a.k]||0)+n;S.cb[a.k]=(S.cb[a.k]||0)+c;S.trades++;S.dq.t=1;S.xp+=5;snd([700,900]);toast("Bought "+n+" "+a.k);update();ainfo()}
+function sell(n){const a=A[sel],h=S.hold[a.k]||0;n=Math.min(n,h);if(!n)return toast("You don't hold "+a.k);const b=S.cb[a.k]/h*n,g=a.p*n-b;S.cb[a.k]-=b;S.hold[a.k]-=n;S.cash+=a.p*n;S.trades++;S.dq.t=1;S.xp+=5;snd(g>=0?[700,900]:[300,220]);toast((g>=0?"Profit ":"Loss ")+money(Math.abs(g))+" on "+a.k+(g<0?" · prices move, that's risk":""));update();ainfo()}
+
+/* business */
+function launch(){const n=$("cn").value.trim(),c=costs[pick];if(!n)return toast("Enter a company name first!");if(S.cash<c)return toast("Not enough capital!");S.cash-=c;S.cos.push({name:n,ind:pick,lvl:1});S.rep=Math.min(100,S.rep+3);S.xp+=20;log("You launched "+n+" ("+LB[pick]+")!");$("cn").value="";$("bf").style.display="none";snd([523,659,784]);burst();update();setTheme(0,true);toast(n+" is live! 🚀")}
+function up(i){const c=S.cos[i],p=Math.floor(costs[c.ind]*.5*c.lvl);if(S.cash<p)return toast("Need "+money(p));S.cash-=p;c.lvl++;S.xp+=10;log(c.name+" upgraded to Lv "+c.lvl);snd([600,800]);update();toast("Upgraded!")}
+function log(m,cls){const p=document.createElement("p");p.className=cls||"";p.textContent="Day "+String(S.day).padStart(2,"0")+" — "+m;$("log").prepend(p)}
+function nextDay(){if(S.day>=365)return toast("Year 1 complete! Check your goals.");
+const {snap,...rest}=S;S.snap=JSON.stringify(rest);S.day++;S.dq.a=1;let r=0;S.cos.forEach(c=>r+=Math.floor(inc(c)*(.8+Math.random()*.4)));const e=Math.floor(r*.4)+Math.floor(S.loan*.0005);let ex=0,en="",ew="";
+if(Math.random()<.3&&S.cos.length){const v=E[Math.floor(Math.random()*E.length)];ex=Math.floor(v[1](r));en=v[0];ew=v[2];log(en+" ("+(ex>=0?"+":"")+money(ex)+")",ex>=0?"good":"bad");S.rep=Math.max(0,Math.min(100,S.rep+(ex>=0?1:-1)))}
+const p=r-e+ex;S.cash+=p;S.rev+=r;S.exp+=e;S.lr=r;S.le=e;S.xp+=2;S.hist.push(nw());if(S.hist.length>60)S.hist.shift();
+S.why={r,e,ex,en,ew,p,loan:S.loan>0};log("Revenue "+money(r)+" − Expenses "+money(e)+" = "+(p>=0?"profit ":"loss ")+money(Math.abs(p)),p>=0?"good":"bad");
+if(!S.cos.length)toast("Launch a company to earn revenue");else if(p<0){toast("Loss day. Tap 'Why?' to learn from it");vib([40,40,40])}else toast("Day "+S.day+": +"+money(p));
+snd(p>=0?[660,880]:[300,200]);update();setTheme(S.cos.length?(p>=0?1:2):0,true);line($("nc"),S.hist)}
+function whyShow(){const w=S.why;if(!w)return show("<h3>WHY?</h3><p>Advance a day first, then I'll explain exactly what happened.</p>");
+let ls=!S.cos.length?"You have no companies, so revenue is ₹0. Launch one to start earning.":w.p<0?"Expenses were bigger than revenue. Fixes: upgrade companies to lift revenue, avoid heavy loans, keep a cash cushion.":"Profit = Revenue − Expenses. Keep growing sales faster than costs to protect your margin.";
+if(w.loan)ls+=" Your loan also adds daily interest, a cost that exists even on slow days.";
+show("<h3>"+(w.p>=0?"WHY YOU MADE MONEY":"WHY YOU LOST MONEY")+"</h3><p><b>Revenue</b> "+money(w.r)+"<br><b>Expenses</b> "+money(w.e)+(w.ex?"<br><b>"+w.en+"</b> "+money(w.ex):"")+'<br><b>Result</b> <span class="'+(w.p>=0?"good":"bad")+'">'+money(w.p)+"</span></p><p class='muted'>Margin: "+(w.r?(w.p/w.r*100).toFixed(1):0)+"%</p><p>"+ls+"</p>"+(w.ew?"<p>💡 "+w.ew+"</p>":"")+(w.p<0&&S.snap&&S.undos>0?'<button class="o" onclick="undo()">↩ Undo this day ('+S.undos+" left)</button>":""))}
+function undo(){if(!S.snap||S.undos<1)return toast("Nothing to undo");const u=S.undos-1,o=JSON.parse(S.snap);Object.assign(S,o);S.undos=u;S.snap=null;S.xp+=10;$("modal").classList.remove("on");log("Undid the day. Lesson learned (+10 XP)");update();setTheme(0,true);line($("nc"),S.hist);toast("Day undone. +10 XP for learning")}
+function toggleAuto(){if(auto){clearInterval(auto);auto=null}else auto=setInterval(nextDay,3000);$("auto").textContent="▶ Live mode: "+(auto?"ON":"OFF")}
+function borrow(){S.loan+=1e5;S.cash+=1e5;log("Borrowed ₹1,00,000 from the bank");update();toast("Loan received")}
+function repay(){const a=Math.min(1e5,S.loan,S.cash);if(!a)return toast("Nothing to repay");S.loan-=a;S.cash-=a;if(!S.loan)S.paid=true;log("Repaid "+money(a));update();toast("Repaid "+money(a))}
+function report(){const r=[["Day",S.day],["Cash",money(S.cash)],["Investments",money(hv())],["Company value",money(S.cos.reduce((s,c)=>s+costs[c.ind]*c.lvl,0))],["Debt",money(S.loan)],["Net worth",money(nw())],["Total revenue",money(S.rev)],["Reputation",S.rep+"/100"]];show("<h3>FINANCIAL REPORT</h3>"+r.map(x=>'<p class="r"><span class="muted">'+x[0]+"</span><b>"+x[1]+"</b></p>").join(""));setTheme(3,true)}
+function openL(i){const l=L[i],d=S.done.includes(i);show("<h3>"+l[0]+"</h3><p>"+l[1]+"</p>"+(d?'<p class="good">✅ Completed</p>':"<b>"+l[2]+"</b>"+l[3].map((o,j)=>'<button class="o" onclick="ans('+i+","+j+')">'+o+"</button>").join("")))}
+function ans(i,j){if(j!==L[i][4]){vib([40,40]);return toast("Not quite. Read the lesson again!")}S.done.push(i);S.dq.l=1;S.xp+=30;S.rep=Math.min(100,S.rep+1);$("modal").classList.remove("on");burst();snd([523,659,784]);update();toast("Correct! +30 XP 🎓")}
+function calc(){const p=+$("p1").value,c=+$("p2").value,f=+$("p3").value,u=+$("p4").value,r=p*u,pr=r-c*u-f;$("co").innerHTML='<span class="'+(pr>=0?"good":"bad")+'">'+(pr>=0?"Profit ":"Loss ")+money(Math.abs(pr))+'</span><div class="muted">Margin '+(r?(pr/r*100).toFixed(1):0)+"% · Break-even "+(p>c?Math.ceil(f/(p-c)):"never")+" units</div>"}
+
+/* share card */
+function share(){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),p=T[th].c,k=T[th].k;const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,p[0]);g.addColorStop(.5,p[1]);g.addColorStop(1,p[2]);x.fillStyle=g;x.fillRect(0,0,1080,1350);
+x.textAlign="center";x.fillStyle="#fff";x.font="800 46px Montserrat,Arial";x.fillText("POCKET CEO",540,120);x.font="150px serif";x.fillText(S.av,540,320);x.font="600 52px Montserrat,Arial";x.fillText(S.name,540,410);
+x.globalAlpha=.65;x.font="600 30px Montserrat,Arial";x.fillText("NET WORTH",540,540);x.globalAlpha=1;x.font="800 110px Montserrat,Arial";x.fillText(money(nw()),540,660);
+for(let i=0;i<7;i++){const y=1030-i*30;x.fillStyle=k[2];x.beginPath();x.ellipse(540,y+18,150,40,0,0,7);x.fill();x.fillStyle=k[1];x.fillRect(390,y,300,18);x.fillStyle=k[0];x.beginPath();x.ellipse(540,y,150,40,0,0,7);x.fill()}
+x.fillStyle="#fff";x.font="600 34px Montserrat,Arial";x.fillText("Day "+S.day+"  ·  Level "+(Math.floor(S.xp/100)+1)+"  ·  🔥 "+S.streak+"-day streak",540,1180);x.globalAlpha=.6;x.font="400 28px Montserrat,Arial";x.fillText("Can you beat my empire?",540,1260);
+c.toBlob(async b=>{const f=new File([b],"my-empire.png",{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"My Pocket CEO empire"});return}}catch(e){}show('<h3>YOUR EMPIRE CARD</h3><img src="'+c.toDataURL()+'" style="width:100%;border-radius:16px"><p class="muted">Press and hold the image to save or share it.</p>')})}
+
+/* coach */
+function tip(){if(!S.cos.length)return"Start small. Thrift Reselling (₹75,000) is the cheapest way in. Idle cash earns nothing, so put it to work.";
+if(S.cash<0)return"Your cash is negative. That's how real companies fail. Sell an investment or borrow carefully.";
+if(S.loan>0)return"You owe "+money(S.loan)+". Interest runs daily, so repay when profits allow.";
+if(S.rep<40)return"Reputation is low. Pass lessons and avoid loss days to win it back.";
+if(S.cash>nw()*.6)return"Over half your wealth is idle cash. Upgrade a company or invest some. Don't go all-in on one asset, though.";
+if(!S.trades)return"Try a small trade on the Trade tab. Winning and losing both teach you about risk.";
+return"Nice work, "+S.name+"! Diversify across companies and assets, and check 'Why?' after every loss."}
 
 function update(){
- tween(shown,cash);
- $("day").innerText=String(day).padStart(2,"0");
- $("count").innerText=companies.length;
- $("revenue").innerText=money(totalRevenue);
- $("rep").innerText=reputation+"/100";
- $("companies").innerHTML=companies.length===0?'<p class="muted">No businesses yet. Your first move awaits.</p>':
-  companies.map(c=>'<div class="company"><strong>'+esc(c.name)+'</strong><div class="muted">'+label[c.industry]+' · Daily income: '+money(c.income)+'</div></div>').join("");
-}
+const t=new Date().toDateString();AC.forEach((a,i)=>{if(!S.ach.includes(i)&&a[2]()){S.ach.push(i);S.xp+=50;burst();snd([523,659,784,1046]);toast("🏆 "+a[0])}});
+const q=S.dq;if(q.a&&q.t&&q.l&&!q.p){q.p=1;S.cash+=2e4;S.xp+=25;burst();snd([523,659,784,1046]);toast("Daily loop done! +₹20,000 🎉")}
+const lv=Math.floor(S.xp/100)+1;if(lv>S.lv){S.lv=lv;burst();snd([523,784,1046]);vib([60,40,60]);toast("⬆ LEVEL "+lv+"!")}
+$("hey").textContent="Hey "+S.name+" "+S.av;$("stk").textContent="🔥 "+S.streak+"-day streak";$("tip").textContent=tip();$("mu").textContent=S.mute?"🔇":"🔊";
+$("dq").innerHTML=[["Advance 1 day",q.a],["Make 1 trade",q.t],["Pass 1 lesson",q.l]].map(x=>'<div class="chk"><span>'+(x[1]?"✅":"⬜")+"</span>"+x[0]+"</div>").join("");
+$("nw").textContent=money(nw());$("cash").textContent=money(S.cash);$("day").textContent=String(S.day).padStart(2,"0");$("count").textContent=S.cos.length;$("revenue").textContent=money(S.rev);$("rep").textContent=S.rep+"/100";
+$("lr").textContent=money(S.lr);$("le").textContent=money(S.le);const p=S.lr-S.le;$("lp").textContent=money(p);$("lp").className=p>=0?"good":"bad";$("debt").textContent=money(S.loan);$("ud").textContent=S.undos;
+$("companies").innerHTML=S.cos.map((c,i)=>'<div class="company"><div class="row between"><div><strong>'+esc(c.name)+'</strong><div class="muted">'+LB[c.ind]+" · Lv "+c.lvl+" · "+money(inc(c))+"/day</div></div><button onclick=\"up("+i+')">Upgrade '+money(costs[c.ind]*.5*c.lvl)+"</button></div></div>").join("")||'<p class="muted">No businesses yet. Your first move awaits.</p>';
+pf();$("lv").textContent="LEVEL "+lv;$("xb").style.width=S.xp%100+"%";$("xt").textContent=S.xp%100+" / 100 XP to next level";
+$("ls").innerHTML=L.map((l,i)=>'<button class="les" onclick="openL('+i+')">'+(S.done.includes(i)?"✅ ":"📘 ")+l[0]+"</button>").join("");
+$("ac").innerHTML=AC.map((a,i)=>{const o=S.ach.includes(i);return'<div class="ach '+(o?"on":"")+'"><b>'+(o?"🏆 ":"🔒 ")+a[0]+'</b><div class="muted">'+a[1]+"</div></div>"}).join("");
+$("avs").innerHTML=AV.map((a,i)=>'<button class="'+(S.av===a?"on":"")+'" onclick="S.av=AV['+i+'];update()">'+a+"</button>").join("");
+$("brs").innerHTML=BR.map((b,i)=>'<button class="sw '+(S.br===i?"on":"")+'" style="background:'+b[0]+'" onclick="setBr('+i+')"></button>').join("");
+try{localStorage.setItem("pceo6",JSON.stringify(S))}catch(e){}}
 
-function openBusiness(){const f=$("businessForm");f.style.display="block";f.scrollIntoView({behavior:"smooth"})}
-function closeBusiness(){$("businessForm").style.display="none"}
+$("ind").innerHTML=Object.keys(costs).map(k=>'<button data-k="'+k+'" class="'+(k===pick?"on":"")+'">'+LB[k]+'<br><span style="opacity:.6">'+money(costs[k])+"</span></button>").join("");
+$("ind").onclick=e=>{const b=e.target.closest("button");if(!b)return;pick=b.dataset.k;[...$("ind").children].forEach(x=>x.classList.toggle("on",x===b))};
+const st=$("stage");st.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect();$("tilt").style.transform="rotateY("+((e.clientX-r.left)/r.width-.5)*28+"deg) rotateX("+-((e.clientY-r.top)/r.height-.5)*20+"deg)"});st.addEventListener("pointerleave",()=>$("tilt").style.transform="");
 
-function createBusiness(){
- const name=$("companyName").value.trim(),cost=costs[pick];
- if(!name){toast("Enter a company name first!");return}
- if(cash<cost){toast("Not enough capital!");return}
- cash-=cost;
- companies.push({name:name,industry:pick,income:income[pick]});
- reputation=Math.min(100,reputation+3);
- addLog("You launched "+name+" in "+label[pick]+"!");
- $("companyName").value="";
- closeBusiness();update();setTheme(0,true);
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function nextDay(){
- if(day>=365){toast("Year 1 completed!");return}
- day++;
- let earned=0,expenses=0;
- companies.forEach(c=>{
-  const revenue=Math.floor(c.income*(0.8+Math.random()*0.4));
-  earned+=revenue;expenses+=Math.floor(revenue*0.4);
- });
- const profit=earned-expenses;
- cash+=profit;totalRevenue+=earned;
- const ev=Math.random();let mood=profit>0?1:0;
- if(ev<0.15){
-  const loss=Math.min(cash,5000+Math.floor(Math.random()*15000));
-  cash-=loss;reputation=Math.max(0,reputation-2);mood=2;
-  addLog("Market slowdown! Unexpected losses: "+money(loss),"bad");
- }else if(ev>0.85){
-  reputation=Math.min(100,reputation+2);
-  addLog("Positive market sentiment! Your reputation improved.","good");
- }else{
-  addLog("Operations completed. Net profit: "+money(profit),profit>0?"good":"");
- }
- update();
- if(mood!==th)setTheme(mood,true);else $("visual").innerHTML=coins();
-}
-
-function showReport(){
- const invested=companies.reduce((s,c)=>s+costs[c.industry],0);
- $("mbody").innerHTML='<h3>FINANCIAL REPORT</h3>'+
-  [["Day",day],["Cash",money(cash)],["Total revenue",money(totalRevenue)],["Companies",companies.length],["Initial business costs",money(invested)],["Reputation",reputation+"/100"]].map(r=>'<p><span class="muted">'+r[0]+'</span><strong>'+r[1]+'</strong></p>').join("");
- $("modal").classList.add("on");setTheme(3,true);
-}
-
-function addLog(m,cls){
- const p=document.createElement("p");
- p.className=cls||"";p.textContent="Day "+String(day).padStart(2,"0")+" — "+m;
- $("log").prepend(p);
-}
-
-document.querySelectorAll(".pill").forEach(b=>b.onclick=()=>{
- document.querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));b.classList.add("on");
- $("marketText").innerText=b.dataset.m+" market selected. Simulation currency: INR.";
-});
-document.querySelectorAll("#pn button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("#pn button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
- $(b.dataset.t).scrollIntoView({behavior:"smooth"});
-});
-$("ind").innerHTML=Object.keys(costs).map(k=>'<button data-k="'+k+'" class="'+(k===pick?"on":"")+'">'+label[k]+'<br><span style="opacity:.6">'+money(costs[k])+'</span></button>').join("");
-$("ind").onclick=e=>{const b=e.target.closest("button");if(!b)return;pick=b.dataset.k;document.querySelectorAll("#ind button").forEach(x=>x.classList.toggle("on",x===b))};
-
-const stage=$("stage");
-stage.addEventListener("pointermove",e=>{
- const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- $("tilt").style.transform="rotateY("+(x*28)+"deg) rotateX("+(-y*20)+"deg)";
-});
-stage.addEventListener("pointerleave",()=>$("tilt").style.transform="");
-
-setTheme(0,false);update();
-</script>
-</body>
-</html>
+/* daily streak + reward */
+const today=new Date().toDateString();let welcome="";
+if(S.last!==today){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=today;S.dq={d:today,a:0,t:0,l:0,p:0};const b=5e3*Math.min(S.streak,7);S.cash+=b;welcome="🔥 Day "+S.streak+" streak! +"+money(b)+" bonus"}
+$("nm").value=S.name==="CEO"?"":S.name;
+setTheme(0,false);update();calc();ainfo();requestAnimationFrame(loop);if(welcome)setTimeout(()=>{toast(welcome);snd([523,659,784])},700);
+</script></body></html>
